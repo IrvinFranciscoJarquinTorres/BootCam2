@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  frontend-and-client-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install root dependencies
+        run: npm install
+      - name: Typecheck client and tests
+        run: npm run lint:check
+      - name: Install frontend dependencies
+        working-directory: app
+        run: npm install
+      - name: Build frontend
+        working-directory: app
+        run: npm run build

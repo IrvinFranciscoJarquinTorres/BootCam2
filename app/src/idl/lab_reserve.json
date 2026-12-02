@@ -1,0 +1,639 @@
+{
+  "address": "HasiF6n8fww4ugPFbwL2b4wxX6ehYjnztsJjyaceNEb8",
+  "metadata": {
+    "name": "lab_reserve",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Sistema descentralizado de reservas de laboratorios en Solana"
+  },
+  "instructions": [
+    {
+      "name": "initialize_registry",
+      "discriminator": [
+        189,
+        181,
+        20,
+        17,
+        174,
+        57,
+        249,
+        59
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "lab_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "create_resource",
+      "discriminator": [
+        42,
+        4,
+        153,
+        170,
+        163,
+        159,
+        188,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "registry.authority",
+                "account": "LabRegistry"
+              }
+            ]
+          }
+        },
+        {
+          "name": "resource",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  115,
+                  111,
+                  117,
+                  114,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "registry"
+              },
+              {
+                "kind": "arg",
+                "path": "resource_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "resource_id",
+          "type": "u64"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "name": "capacity",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "update_resource",
+      "discriminator": [
+        240,
+        208,
+        156,
+        86,
+        230,
+        216,
+        1,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "registry"
+        },
+        {
+          "name": "resource",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "location",
+          "type": "string"
+        },
+        {
+          "name": "capacity",
+          "type": "u16"
+        },
+        {
+          "name": "is_available",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "create_reservation",
+      "discriminator": [
+        77,
+        169,
+        79,
+        96,
+        59,
+        169,
+        4,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true
+        },
+        {
+          "name": "resource",
+          "writable": true
+        },
+        {
+          "name": "reservation",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  115,
+                  101,
+                  114,
+                  118,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "resource"
+              },
+              {
+                "kind": "account",
+                "path": "requester"
+              },
+              {
+                "kind": "arg",
+                "path": "reservation_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "requester",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "reservation_id",
+          "type": "u64"
+        },
+        {
+          "name": "time_slot",
+          "type": "string"
+        },
+        {
+          "name": "purpose",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "update_reservation_status",
+      "discriminator": [
+        196,
+        16,
+        88,
+        211,
+        187,
+        137,
+        24,
+        128
+      ],
+      "accounts": [
+        {
+          "name": "registry"
+        },
+        {
+          "name": "resource",
+          "writable": true
+        },
+        {
+          "name": "reservation",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "new_status",
+          "type": {
+            "defined": {
+              "name": "ReservationStatus"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "close_reservation",
+      "discriminator": [
+        171,
+        96,
+        8,
+        85,
+        100,
+        252,
+        173,
+        204
+      ],
+      "accounts": [
+        {
+          "name": "registry"
+        },
+        {
+          "name": "resource"
+        },
+        {
+          "name": "reservation",
+          "writable": true
+        },
+        {
+          "name": "requester",
+          "writable": true
+        },
+        {
+          "name": "signer",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "close_resource",
+      "discriminator": [
+        124,
+        213,
+        147,
+        66,
+        133,
+        230,
+        67,
+        224
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true
+        },
+        {
+          "name": "resource",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LabRegistry",
+      "discriminator": [
+        240,
+        149,
+        189,
+        41,
+        97,
+        97,
+        247,
+        77
+      ]
+    },
+    {
+      "name": "Resource",
+      "discriminator": [
+        10,
+        160,
+        2,
+        1,
+        42,
+        207,
+        51,
+        212
+      ]
+    },
+    {
+      "name": "Reservation",
+      "discriminator": [
+        188,
+        235,
+        0,
+        111,
+        208,
+        253,
+        247,
+        212
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "EmptyField",
+      "msg": "El campo obligatorio no puede estar vacio."
+    },
+    {
+      "code": 6001,
+      "name": "FieldTooLong",
+      "msg": "El campo excede la longitud maxima permitida."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidCapacity",
+      "msg": "La capacidad del recurso debe ser mayor a cero."
+    },
+    {
+      "code": 6003,
+      "name": "UnauthorizedAccess",
+      "msg": "No tienes permisos para ejecutar esta operacion."
+    },
+    {
+      "code": 6004,
+      "name": "InvalidRegistry",
+      "msg": "El recurso seleccionado no pertenece al registro indicado."
+    },
+    {
+      "code": 6005,
+      "name": "InvalidResource",
+      "msg": "La reserva no pertenece al recurso indicado."
+    },
+    {
+      "code": 6006,
+      "name": "ResourceNotAvailable",
+      "msg": "El recurso no se encuentra disponible para reservar."
+    },
+    {
+      "code": 6007,
+      "name": "ReservationAlreadyFinalized",
+      "msg": "La reserva ya fue finalizada previamente."
+    },
+    {
+      "code": 6008,
+      "name": "InvalidStatusTransition",
+      "msg": "Transicion de estado invalida para la reserva."
+    },
+    {
+      "code": 6009,
+      "name": "ReservationStillActive",
+      "msg": "No se puede cerrar una reserva que continua activa."
+    },
+    {
+      "code": 6010,
+      "name": "ResourceHasActiveReservations",
+      "msg": "No se puede dar de baja un recurso con reservas activas."
+    },
+    {
+      "code": 6011,
+      "name": "NumericOverflow",
+      "msg": "Desbordamiento numerico al actualizar contadores."
+    },
+    {
+      "code": 6012,
+      "name": "NumericUnderflow",
+      "msg": "Subdesbordamiento numerico al actualizar contadores."
+    }
+  ],
+  "types": [
+    {
+      "name": "LabRegistry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "lab_name",
+            "type": "string"
+          },
+          {
+            "name": "total_resources",
+            "type": "u64"
+          },
+          {
+            "name": "total_reservations",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Resource",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "resource_id",
+            "type": "u64"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "name": "capacity",
+            "type": "u16"
+          },
+          {
+            "name": "is_available",
+            "type": "bool"
+          },
+          {
+            "name": "active_reservations",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reservation",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "registry",
+            "type": "pubkey"
+          },
+          {
+            "name": "resource",
+            "type": "pubkey"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "reservation_id",
+            "type": "u64"
+          },
+          {
+            "name": "time_slot",
+            "type": "string"
+          },
+          {
+            "name": "purpose",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ReservationStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReservationStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Completed"
+          },
+          {
+            "name": "Cancelled"
+          }
+        ]
+      }
+    }
+  ]
+}
