@@ -114,12 +114,3 @@ Edita `app/.env` para colocar tu `VITE_PROGRAM_ID` real de Devnet y abre `http:/
 | Validacion de permisos | Intento de `update_resource` o `update_reservation_status` por tercero | `Resource`, `Reservation` | Falla con error `UnauthorizedAccess` (6003) |
 | Cierre condicionado (bloqueo) | `close_reservation` en estado `Active` / `close_resource` con reservas activas | `Reservation`, `Resource` | Falla con `ReservationStillActive` (6009) o `ResourceHasActiveReservations` (6010) |
 | Cierre condicionado (exito) | `close_reservation` tras completar/cancelar y `close_resource` con 0 activas | `Reservation`, `Resource` | Se cierran las cuentas y se devuelve la renta en SOL al propietario |
-
-## Evidencias en Devnet
-Coloca tus capturas de pantalla en `docs/evidencias/` y agrega aqui tus enlaces verificables de Solana Explorer:
-
-- **Transaccion `initialize_registry`:** `https://explorer.solana.com/tx/[FIRMA_TX_1]?cluster=devnet`
-- **Transaccion `create_resource`:** `https://explorer.solana.com/tx/[FIRMA_TX_2]?cluster=devnet`
-- **Transaccion `create_reservation`:** `https://explorer.solana.com/tx/[FIRMA_TX_3]?cluster=devnet`
-- **Transaccion `update_reservation_status`:** `https://explorer.solana.com/tx/[FIRMA_TX_4]?cluster=devnet`
-- **Transaccion `close_reservation` / `close_resource`:** `https://explorer.solana.com/tx/[FIRMA_TX_5]?cluster=devnet`
